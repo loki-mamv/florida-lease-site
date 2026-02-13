@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florida Lease Preparation — Attorney-Prepared Leases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--blue-900:#1e3a5f;--blue-700:#1e40af;--blue-600:#2563eb;--blue-500:#3b82f6;
+--blue-100:#dbeafe;--blue-50:#eff6ff;
+--gray-900:#111827;--gray-700:#374151;--gray-500:#6b7280;--gray-400:#9ca3af;
+--gray-300:#d1d5db;--gray-200:#e5e7eb;--gray-100:#f3f4f6;--gray-50:#f9fafb;
+--green-600:#059669;--green-100:#d1fae5;
+--red-600:#dc2626;--red-100:#fee2e2;
+--radius:12px;--radius-sm:8px;
+--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+--shadow-md:0 4px 12px rgba(0,0,0,.08);
+--shadow-lg:0 10px 25px rgba(0,0,0,.1);
+--transition:all .2s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#fff;color:var(--gray-900);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#1e40af 100%);color:#fff;padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 50%,rgba(59,130,246,.15) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(59,130,246,.1) 0%,transparent 50%);pointer-events:none}
+.hero-content{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;line-height:1.1}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 32px;line-height:1.7}
+.trust-badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:24px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 16px;border-radius:100px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.9)}
+.badge svg{width:16px;height:16px;flex-shrink:0}
+.pricing{font-size:1.1rem;font-weight:600;color:#93c5fd}
+
+/* Container */
+.container{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+
+/* Progress */
+.progress-bar{display:flex;align-items:center;margin-bottom:40px;position:sticky;top:0;background:#fff;padding:20px 0;z-index:100;border-bottom:1px solid var(--gray-100)}
+.step-indicator{display:flex;align-items:center;gap:0;width:100%}
+.step-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;border:2px solid var(--gray-300);color:var(--gray-400);background:#fff;transition:var(--transition);flex-shrink:0;cursor:pointer;position:relative}
+.step-dot.active{border-color:var(--blue-600);color:#fff;background:var(--blue-600);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.step-dot.completed{border-color:var(--green-600);color:#fff;background:var(--green-600)}
+.step-dot.completed::after{content:'✓';font-size:.85rem}
+.step-line{flex:1;height:2px;background:var(--gray-200);transition:var(--transition)}
+.step-line.completed{background:var(--green-600)}
+.step-labels{display:flex;justify-content:space-between;margin-top:8px}
+.step-label{font-size:.7rem;color:var(--gray-400);text-align:center;width:36px;flex-shrink:0;font-weight:500}
+.step-label.active{color:var(--blue-600);font-weight:600}
+
+/* Form Steps */
+.form-step{display:none;animation:fadeIn .3s ease}
+.form-step.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.step-title{font-size:1.5rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.step-subtitle{color:var(--gray-500);margin-bottom:28px;font-size:.95rem}
+
+/* Card */
+.card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.card-title{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-500);margin-bottom:16px}
+
+/* Fields */
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:.875rem;font-weight:500;color:var(--gray-700);margin-bottom:6px}
+.field label .required{color:var(--red-600);margin-left:2px}
+.field .tooltip-trigger{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--gray-300);color:#fff;font-size:.65rem;font-weight:700;margin-left:6px;cursor:help;position:relative;vertical-align:middle}
+.field .tooltip-trigger:hover .tooltip-text{opacity:1;visibility:visible;transform:translateY(0)}
+.tooltip-text{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--gray-900);color:#fff;padding:8px 12px;border-radius:var(--radius-sm);font-size:.75rem;font-weight:400;white-space:nowrap;max-width:260px;white-space:normal;opacity:0;visibility:hidden;transition:var(--transition);z-index:10;pointer-events:none;line-height:1.4;box-shadow:var(--shadow-lg)}
+input,select,textarea{width:100%;padding:10px 14px;border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);font-size:.9rem;font-family:inherit;color:var(--gray-900);background:#fff;transition:var(--transition);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+input.error,select.error,textarea.error{border-color:var(--red-600);box-shadow:0 0 0 3px rgba(220,38,38,.08)}
+.error-msg{color:var(--red-600);font-size:.8rem;margin-top:4px;display:none}
+input.error~.error-msg,select.error~.error-msg{display:block}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+textarea{resize:vertical;min-height:100px}
+.row{display:grid;gap:16px}
+.row-2{grid-template-columns:1fr 1fr}
+.row-3{grid-template-columns:1fr 1fr 1fr}
+.row-4{grid-template-columns:1fr 1fr 1fr 1fr}
+@media(max-width:600px){.row-2,.row-3,.row-4{grid-template-columns:1fr}}
+
+/* Toggle */
+.toggle-group{display:flex;gap:8px}
+.toggle-btn{padding:10px 20px;border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);background:#fff;cursor:pointer;font-size:.9rem;font-weight:500;color:var(--gray-500);transition:var(--transition);font-family:inherit}
+.toggle-btn.active{border-color:var(--blue-600);background:var(--blue-50);color:var(--blue-700)}
+.toggle-btn:hover:not(.active){border-color:var(--gray-400)}
+
+/* Dynamic list */
+.dynamic-list .list-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.dynamic-list .list-item input{flex:1}
+.btn-remove{width:36px;height:38px;border:none;background:var(--red-100);color:var(--red-600);border-radius:var(--radius-sm);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0}
+.btn-remove:hover{background:var(--red-600);color:#fff}
+.btn-add{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px dashed var(--gray-300);border-radius:var(--radius-sm);background:none;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--gray-500);transition:var(--transition);font-family:inherit;margin-top:4px}
+.btn-add:hover{border-color:var(--blue-500);color:var(--blue-600);background:var(--blue-50)}
+
+/* Expandable */
+.expandable-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 16px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);margin-bottom:8px;transition:var(--transition)}
+.expandable-header:hover{background:var(--gray-100)}
+.expandable-header span{font-size:.9rem;font-weight:500;color:var(--gray-700)}
+.expandable-header .arrow{transition:transform .2s;color:var(--gray-400)}
+.expandable-header.open .arrow{transform:rotate(180deg)}
+.expandable-body{display:none;padding:16px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);margin-bottom:12px;animation:fadeIn .2s ease}
+.expandable-body.open{display:block}
+
+/* Buttons */
+.btn-row{display:flex;justify-content:space-between;margin-top:32px;gap:12px}
+.btn{padding:12px 28px;border:none;border-radius:var(--radius-sm);font-size:.95rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--blue-600);color:#fff;box-shadow:0 1px 3px rgba(37,99,235,.3)}
+.btn-primary:hover{background:var(--blue-700);box-shadow:0 4px 12px rgba(37,99,235,.3);transform:translateY(-1px)}
+.btn-secondary{background:#fff;color:var(--gray-700);border:1.5px solid var(--gray-300)}
+.btn-secondary:hover{border-color:var(--gray-400);background:var(--gray-50)}
+.btn-success{background:var(--green-600);color:#fff;font-size:1.1rem;padding:16px 36px}
+.btn-success:hover{background:#047857;transform:translateY(-1px);box-shadow:0 4px 12px rgba(5,150,105,.3)}
+
+/* Review */
+.review-section{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px 24px;margin-bottom:16px}
+.review-section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.review-section-header h3{font-size:1rem;font-weight:600;color:var(--gray-900)}
+.btn-edit{padding:6px 14px;border:1px solid var(--gray-300);border-radius:6px;background:#fff;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--blue-600);transition:var(--transition);font-family:inherit}
+.btn-edit:hover{border-color:var(--blue-500);background:var(--blue-50)}
+.review-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--gray-200);font-size:.9rem}
+.review-row:last-child{border-bottom:none}
+.review-label{color:var(--gray-500);font-weight:500}
+.review-value{color:var(--gray-900);font-weight:500;text-align:right;max-width:60%}
+
+/* Success */
+.success-screen{display:none;text-align:center;padding:60px 24px;animation:fadeIn .4s ease}
+.success-icon{width:80px;height:80px;background:var(--green-100);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:2.5rem}
+.success-screen h2{font-size:1.8rem;font-weight:700;margin-bottom:12px;color:var(--gray-900)}
+.success-screen p{color:var(--gray-500);font-size:1.05rem;max-width:480px;margin:0 auto;line-height:1.7}
+
+/* Conditional sections */
+.conditional{display:none;animation:fadeIn .2s ease}
+.conditional.visible{display:block}
+
+/* Move-in item */
+.movein-item{display:grid;grid-template-columns:1fr 120px 36px;gap:8px;align-items:start;margin-bottom:8px}
+@media(max-width:600px){.movein-item{grid-template-columns:1fr;}.movein-item .btn-remove{width:100%}}
+
+/* Minor row */
+.minor-row{display:grid;grid-template-columns:1fr 80px 36px;gap:8px;align-items:start;margin-bottom:8px}
+@media(max-width:600px){.minor-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-content">
+<h1>Attorney-Prepared Florida Leases. Done Right.</h1>
+<p>Fill out the form below. Our attorney reviews your details and delivers a custom, Florida-compliant residential lease via e-signature — typically within 24-48 hours.</p>
+<div class="trust-badges">
+<div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Florida Bar Licensed</div>
+<div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>E-Signature Ready</div>
+<div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Compliant with FL Statute 83</div>
+</div>
+<div class="pricing">Starting at $275 per lease</div>
+</div>
+</section>
+
+<!-- Form -->
+<div class="container">
+<!-- Progress -->
+<div class="progress-bar">
+<div class="step-indicator">
+<div class="step-dot active" data-step="1" onclick="goToStep(1)">1</div>
+<div class="step-line" id="line-1"></div>
+<div class="step-dot" data-step="2" onclick="goToStep(2)">2</div>
+<div class="step-line" id="line-2"></div>
+<div class="step-dot" data-step="3" onclick="goToStep(3)">3</div>
+<div class="step-line" id="line-3"></div>
+<div class="step-dot" data-step="4" onclick="goToStep(4)">4</div>
+<div class="step-line" id="line-4"></div>
+<div class="step-dot" data-step="5" onclick="goToStep(5)">5</div>
+</div>
+</div>
+
+<!-- Step 1: Lease Setup -->
+<div class="form-step active" id="step-1">
+<h2 class="step-title">Lease Setup</h2>
+<p class="step-subtitle">Let's start with the basics about this lease.</p>
+<div class="card">
+<div class="field">
+<label>Lease Type <span class="required">*</span></label>
+<select id="leaseType" data-save="leaseType" required>
+<option value="">Select...</option>
+<option value="new">New Lease</option>
+<option value="renewal">Renewal</option>
+</select>
+<div class="error-msg">Please select a lease type</div>
+</div>
+<div class="field">
+<label>Type of Lease <span class="required">*</span>
+<span class="tooltip-trigger">?<span class="tooltip-text">Fully Managed: we handle everything. Lease Only: you found the tenant, we prepare the lease.</span></span>
+</label>
+<select id="leaseCategory" data-save="leaseCategory" required>
+<option value="">Select...</option>
+<option value="fully-managed">Fully Managed</option>
+<option value="lease-only">Lease Only — Finder's Fee</option>
+</select>
+<div class="error-msg">Please select a category</div>
+</div>
+<div class="field">
+<label>Who Signs the Lease? <span class="required">*</span></label>
+<select id="whoSigns" data-save="whoSigns" required>
+<option value="">Select...</option>
+<option value="owner">Owner</option>
+<option value="agent">Agent</option>
+</select>
+<div class="error-msg">Please select who signs</div>
+</div>
+<div class="field">
+<label>E-Signature to all parties? <span class="required">*</span>
+<span class="tooltip-trigger">?<span class="tooltip-text">If yes, all parties will receive the lease for electronic signature via email.</span></span>
+</label>
+<div class="toggle-group">
+<button type="button" class="toggle-btn" data-field="esign" data-val="yes" onclick="toggleSelect(this)">Yes</button>
+<button type="button" class="toggle-btn" data-field="esign" data-val="no" onclick="toggleSelect(this)">No</button>
+</div>
+<input type="hidden" id="esign" data-save="esign">
+<div class="error-msg" id="esign-error" style="display:none">Please select an option</div>
+</div>
+</div>
+<div class="btn-row" style="justify-content:flex-end">
+<button class="btn btn-primary" onclick="nextStep(1)">Continue →</button>
+</div>
+</div>
+
+<!-- Step 2: Property Information -->
+<div class="form-step" id="step-2">
+<h2 class="step-title">Property Information</h2>
+<p class="step-subtitle">Details about the rental property and owner.</p>
+
+<div class="card">
+<div class="card-title">Property Address</div>
+<div class="field">
+<label>Street Address <span class="required">*</span></label>
+<input type="text" id="propAddress" data-save="propAddress" placeholder="123 Main St" required>
+<div class="error-msg">Required</div>
+</div>
+<div class="row row-3">
+<div class="field">
+<label>Unit / Apt</label>
+<input type="text" id="propUnit" data-save="propUnit" placeholder="Apt 4B">
+</div>
+<div class="field">
+<label>City <span class="required">*</span></label>
+<input type="text" id="propCity" data-save="propCity" required>
+<div class="error-msg">Required</div>
+</div>
+<div class="field">
+<label>County <span class="required">*</span></label>
+<select id="propCounty" data-save="propCounty" required>
+<option value="">Select county...</option>
+</select>
+<div class="error-msg">Required</div>
+</div>
+</div>
+<div class="row row-2">
+<div class="field">
+<label>State</label>
+<input type="text" id="propState" data-save="propState" value="FL" readonly style="background:var(--gray-100)">
+</div>
+<div class="field">
+<label>Zip Code <span class="required">*</span></label>
+<input type="text" id="propZip" data-save="propZip" maxlength="10" required>
+<div class="error-msg">Required</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Owner Information</div>
+<div class="field">
+<label>Owner Name(s) <span class="required">*</span></label>
+<div class="dynamic-list" id="ownerNames">
+<div class="list-item"><input type="text" data-save="ownerName_0" placeholder="Full legal name" required><button class="btn-remove" onclick="removeItem(this)" style="visibility:hidden">×</button></div>
+</div>
+<button class="btn-add" onclick="addItem('ownerNames','ownerName','Full legal name')">+ Add Owner</button>
+<div class="error-msg" id="ownerNames-error" style="display:none">At least one owner name is required</div>
+</div>
+<div class="field">
+<label>Owner Email(s) <span class="required">*</span></label>
+<div class="dynamic-list" id="ownerEmails">
+<div class="list-item"><input type="email" data-save="ownerEmail_0" placeholder="owner@email.com" required><button class="btn-remove" onclick="removeItem(this)" style="visibility:hidden">×</button></div>
+</div>
+<button class="btn-add" onclick="addItem('ownerEmails','ownerEmail','owner@email.com','email')">+ Add Email</button>
+</div>
+<div class="field"><label>Owner Mailing Address</label><input type="text" id="ownerAddress" data-save="ownerAddress" placeholder="Street address"></div>
+<div class="row row-3">
+<div class="field"><label>City</label><input type="text" id="ownerCity" data-save="ownerCity"></div>
+<div class="field"><label>State</label><input type="text" id="ownerState" data-save="ownerState" value="FL"></div>
+<div class="field"><label>Zip</label><input type="text" id="ownerZip" data-save="ownerZip" maxlength="10"></div>
+</div>
+<div class="row row-2">
+<div class="field"><label>Phone <span class="required">*</span></label><input type="tel" id="ownerPhone" data-save="ownerPhone" placeholder="(555) 555-5555" required><div class="error-msg">Required</div></div>
+<div class="field"><label>Emergency Phone</label><input type="tel" id="ownerEmergency" data-save="ownerEmergency" placeholder="(555) 555-5555"></div>
+</div>
+</div>
+
+<div class="btn-row">
+<button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+<button class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+</div>
+</div>
+
+<!-- Step 3: Tenant Information -->
+<div class="form-step" id="step-3">
+<h2 class="step-title">Tenant Information</h2>
+<p class="step-subtitle">Who will be living in the property?</p>
+
+<div class="card">
+<div class="card-title">Lease Signers</div>
+<div class="field">
+<label>Tenant Name(s) <span class="required">*</span></label>
+<div class="dynamic-list" id="tenantNames">
+<div class="list-item"><input type="text" data-save="tenantName_0" placeholder="Full legal name" required><button class="btn-remove" onclick="removeItem(this)" style="visibility:hidden">×</button></div>
+</div>
+<button class="btn-add" onclick="addItem('tenantNames','tenantName','Full legal name')">+ Add Tenant</button>
+</div>
+<div class="field">
+<label>Tenant Email(s) <span class="required">*</span></label>
+<div class="dynamic-list" id="tenantEmails">
+<div class="list-item"><input type="email" data-save="tenantEmail_0" placeholder="tenant@email.com" required><button class="btn-remove" onclick="removeItem(this)" style="visibility:hidden">×</button></div>
+</div>
+<button class="btn-add" onclick="addItem('tenantEmails','tenantEmail','tenant@email.com','email')">+ Add Email</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Other Occupants</div>
+<div class="field">
+<label>Minor Occupants (under 18)
+<span class="tooltip-trigger">?<span class="tooltip-text">List all minors who will reside in the property.</span></span>
+</label>
+<div class="dynamic-list" id="minorsList">
+<div class="minor-row">
+<input type="text" data-save="minorName_0" placeholder="Child's name">
+<input type="text" data-save="minorAge_0" placeholder="Age" style="max-width:80px">
+<button class="btn-remove" onclick="removeMinor(this)" style="visibility:hidden">×</button>
+</div>
+</div>
+<button class="btn-add" onclick="addMinor()">+ Add Minor</button>
+</div>
+<div class="field">
+<label>Adult Occupants Not Signing
+<span class="tooltip-trigger">?<span class="tooltip-text">Adults who will live in the property but are not signing the lease.</span></span>
+</label>
+<input type="text" id="adultOccupants" data-save="adultOccupants" placeholder="Names of non-signing adults">
+</div>
+<div class="field">
+<label>Explanation (if applicable)</label>
+<input type="text" id="adultExplanation" data-save="adultExplanation" placeholder="Reason they are not signing">
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Guarantor / Co-Signer</div>
+<div id="guarantors">
+<div class="expandable-header" onclick="toggleExpand(this)">
+<span>Guarantor 1 (optional)</span>
+<span class="arrow">▼</span>
+</div>
+<div class="expandable-body">
+<div class="field"><label>Name</label><input type="text" data-save="guarantorName_0" placeholder="Full name"></div>
+<div class="field"><label>Address</label><input type="text" data-save="guarantorAddress_0" placeholder="Full address"></div>
+<div class="field"><label>Email</label><input type="email" data-save="guarantorEmail_0" placeholder="email@example.com"></div>
+</div>
+<div class="expandable-header" onclick="toggleExpand(this)">
+<span>Guarantor 2 (optional)</span>
+<span class="arrow">▼</span>
+</div>
+<div class="expandable-body">
+<div class="field"><label>Name</label><input type="text" data-save="guarantorName_1" placeholder="Full name"></div>
+<div class="field"><label>Address</label><input type="text" data-save="guarantorAddress_1" placeholder="Full address"></div>
+<div class="field"><label>Email</label><input type="email" data-save="guarantorEmail_1" placeholder="email@example.com"></div>
+</div>
+<div class="expandable-header" onclick="toggleExpand(this)">
+<span>Guarantor 3 (optional)</span>
+<span class="arrow">▼</span>
+</div>
+<div class="expandable-body">
+<div class="field"><label>Name</label><input type="text" data-save="guarantorName_2" placeholder="Full name"></div>
+<div class="field"><label>Address</label><input type="text" data-save="guarantorAddress_2" placeholder="Full address"></div>
+<div class="field"><label>Email</label><input type="email" data-save="guarantorEmail_2" placeholder="email@example.com"></div>
+</div>
+</div>
+</div>
+
+<div class="btn-row">
+<button class="btn btn-secondary" onclick="prevStep(3)">← Back</button>
+<button class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+</div>
+</div>
+
+<!-- Step 4: Lease Terms -->
+<div class="form-step" id="step-4">
+<h2 class="step-title">Lease Terms</h2>
+<p class="step-subtitle">Financial details and lease conditions.</p>
+
+<div class="card">
+<div class="card-title">Lease Dates & Rent</div>
+<div class="row row-2">
+<div class="field"><label>Lease Start Date <span class="required">*</span></label><input type="date" id="leaseStart" data-save="leaseStart" required><div class="error-msg">Required</div></div>
+<div class="field"><label>Lease End Date <span class="required">*</span></label><input type="date" id="leaseEnd" data-save="leaseEnd" required><div class="error-msg">Required</div></div>
+</div>
+<div class="row row-2">
+<div class="field"><label>Monthly Rent <span class="required">*</span></label><input type="number" id="monthlyRent" data-save="monthlyRent" placeholder="2,000" min="0" step="0.01" required><div class="error-msg">Required</div></div>
+<div class="field"><label>Security Deposit <span class="required">*</span></label><input type="number" id="securityDeposit" data-save="securityDeposit" placeholder="2,000" min="0" step="0.01" required><div class="error-msg">Required</div></div>
+</div>
+<div class="row row-2">
+<div class="field"><label>Late Fee Amount</label><input type="number" id="lateFee" data-save="lateFee" placeholder="50" min="0" step="0.01"></div>
+<div class="field"><label>Grace Period (days)</label><input type="number" id="gracePeriod" data-save="gracePeriod" placeholder="5" min="0"></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Move-In Fees</div>
+<div id="moveinFees">
+<div class="movein-item">
+<input type="text" data-save="moveinDesc_0" placeholder="Fee description (e.g. First month's rent)">
+<input type="number" data-save="moveinAmt_0" placeholder="Amount" min="0" step="0.01">
+<button class="btn-remove" onclick="removeItem(this)" style="visibility:hidden">×</button>
+</div>
+</div>
+<button class="btn-add" onclick="addMoveinFee()">+ Add Fee</button>
+</div>
+
+<div class="card">
+<div class="card-title">Vehicles</div>
+<div id="vehiclesList">
+<div class="list-item">
+<input type="text" data-save="vehicleYear_0" placeholder="Year" style="max-width:80px">
+<input type="text" data-save="vehicleMake_0" placeholder="Make / Model" style="flex:1">
+<button class="btn-remove" onclick="removeItem(this)" style="visibility:hidden">×</button>
+</div>
+</div>
+<button class="btn-add" onclick="addVehicle()">+ Add Vehicle</button>
+</div>
+
+<div class="card">
+<div class="card-title">Pets</div>
+<div class="field">
+<label>Pets Allowed?</label>
+<div class="toggle-group">
+<button type="button" class="toggle-btn" data-field="petsAllowed" data-val="yes" onclick="toggleSelect(this);togglePets()">Yes</button>
+<button type="button" class="toggle-btn" data-field="petsAllowed" data-val="no" onclick="toggleSelect(this);togglePets()">No</button>
+</div>
+<input type="hidden" id="petsAllowed" data-save="petsAllowed">
+</div>
+<div class="conditional" id="petDetails">
+<div class="row row-2">
+<div class="field"><label>Monthly Pet Fee</label><input type="number" id="petMonthly" data-save="petMonthly" placeholder="25" min="0" step="0.01"></div>
+<div class="field"><label>Non-Refundable Pet Fee</label><input type="number" id="petNonRefund" data-save="petNonRefund" placeholder="250" min="0" step="0.01"></div>
+</div>
+<div class="row row-2">
+<div class="field"><label>Pet Security Deposit</label><input type="number" id="petDeposit" data-save="petDeposit" placeholder="300" min="0" step="0.01"></div>
+<div class="field"><label>Max Pet Weight (lbs)</label><input type="number" id="petMaxWeight" data-save="petMaxWeight" placeholder="50" min="0"></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Additional Terms</div>
+<div class="field">
+<label>Special Provisions / Additional Terms</label>
+<textarea id="specialTerms" data-save="specialTerms" placeholder="Any additional terms, rules, or provisions for this lease..."></textarea>
+</div>
+</div>
+
+<div class="btn-row">
+<button class="btn btn-secondary" onclick="prevStep(4)">← Back</button>
+<button class="btn btn-primary" onclick="nextStep(4)">Review & Submit →</button>
+</div>
+</div>
+
+<!-- Step 5: Review -->
+<div class="form-step" id="step-5">
+<h2 class="step-title">Review & Submit</h2>
+<p class="step-subtitle">Please review all information before submitting.</p>
+<div id="reviewContent"></div>
+<div class="btn-row">
+<button class="btn btn-secondary" onclick="prevStep(5)">← Back</button>
+<button class="btn btn-success" onclick="submitForm()">Submit Lease Request ✓</button>
+</div>
+</div>
+
+<!-- Success -->
+<div class="success-screen" id="successScreen">
+<div class="success-icon">✓</div>
+<h2>Lease Request Submitted!</h2>
+<p>Your lease request has been submitted. Our attorney will prepare your lease and deliver it via e-signature within 24–48 hours.</p>
+</div>
+</div>
+
+<script>
+const FL_COUNTIES=["Alachua","Baker","Bay","Bradford","Brevard","Broward","Calhoun","Charlotte","Citrus","Clay","Collier","Columbia","DeSoto","Dixie","Duval","Escambia","Flagler","Franklin","Gadsden","Gilchrist","Glades","Gulf","Hamilton","Hardee","Hendry","Hernando","Highlands","Hillsborough","Holmes","Indian River","Jackson","Jefferson","Lafayette","Lake","Lee","Leon","Levy","Liberty","Madison","Manatee","Marion","Martin","Miami-Dade","Monroe","Nassau","Okaloosa","Okeechobee","Orange","Osceola","Palm Beach","Pasco","Pinellas","Polk","Putnam","Santa Rosa","Sarasota","Seminole","St. Johns","St. Lucie","Sumter","Suwannee","Taylor","Union","Volusia","Wakulla","Walton","Washington"];
+const countySelect=document.getElementById('propCounty');
+FL_COUNTIES.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;countySelect.appendChild(o)});
+
+let currentStep=1;const totalSteps=5;let formData={};
+
+// Load saved
+try{formData=JSON.parse(localStorage.getItem('leaseFormData'))||{}}catch(e){formData={}}
+function saveData(){
+document.querySelectorAll('[data-save]').forEach(el=>{formData[el.dataset.save]=el.value});
+localStorage.setItem('leaseFormData',JSON.stringify(formData));
+}
+function loadData(){
+document.querySelectorAll('[data-save]').forEach(el=>{
+if(formData[el.dataset.save]!==undefined){el.value=formData[el.dataset.save];
+if(el.type==='hidden'){
+const btns=document.querySelectorAll(`[data-field="${el.id}"]`);
+btns.forEach(b=>{b.classList.toggle('active',b.dataset.val===el.value)});
+}}});
+if(formData.petsAllowed)togglePets();
+}
+loadData();
+
+function updateProgress(){
+document.querySelectorAll('.step-dot').forEach(d=>{
+const s=parseInt(d.dataset.step);
+d.classList.remove('active','completed');
+d.textContent=s;
+if(s===currentStep)d.classList.add('active');
+else if(s<currentStep){d.classList.add('completed');d.textContent=''}
+});
+for(let i=1;i<totalSteps;i++){
+const line=document.getElementById('line-'+i);
+if(line)line.classList.toggle('completed',i<currentStep);
+}
+}
+
+function showStep(n){
+document.querySelectorAll('.form-step').forEach(s=>s.classList.remove('active'));
+const step=document.getElementById('step-'+n);
+if(step)step.classList.add('active');
+currentStep=n;
+updateProgress();
+window.scrollTo({top:200,behavior:'smooth'});
+if(n===5)buildReview();
+}
+
+function validateStep(n){
+saveData();
+const step=document.getElementById('step-'+n);
+let valid=true;
+// Check required inputs/selects
+step.querySelectorAll('input[required],select[required]').forEach(el=>{
+if(!el.value.trim()){el.classList.add('error');valid=false;
+const msg=el.nextElementSibling;if(msg&&msg.classList.contains('error-msg'))msg.style.display='block';
+}else{el.classList.remove('error');
+const msg=el.nextElementSibling;if(msg&&msg.classList.contains('error-msg'))msg.style.display='none';
+}});
+// Check toggle groups in step 1
+if(n===1){
+const esign=document.getElementById('esign');
+const err=document.getElementById('esign-error');
+if(!esign.value){valid=false;if(err)err.style.display='block'}else{if(err)err.style.display='none'}
+}
+// Check dynamic lists
+if(n===2){
+const names=document.querySelectorAll('#ownerNames input');
+const err=document.getElementById('ownerNames-error');
+let hasName=false;names.forEach(i=>{if(i.value.trim())hasName=true});
+if(!hasName){valid=false;if(err)err.style.display='block'}else{if(err)err.style.display='none'}
+}
+return valid;
+}
+
+function nextStep(n){if(validateStep(n))showStep(n+1)}
+function prevStep(n){saveData();showStep(n-1)}
+function goToStep(n){if(n<=currentStep)showStep(n)}
+
+function toggleSelect(btn){
+const field=btn.dataset.field;
+document.querySelectorAll(`[data-field="${field}"]`).forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(field).value=btn.dataset.val;
+saveData();
+}
+function togglePets(){
+const v=document.getElementById('petsAllowed').value;
+document.getElementById('petDetails').classList.toggle('visible',v==='yes');
+}
+function toggleExpand(header){
+header.classList.toggle('open');
+const body=header.nextElementSibling;
+if(body)body.classList.toggle('open');
+}
+
+// Dynamic lists
+let counters={ownerName:1,ownerEmail:1,tenantName:1,tenantEmail:1,minor:1,movein:1,vehicle:1};
+function addItem(listId,prefix,placeholder,type='text'){
+const list=document.getElementById(listId);
+const idx=counters[prefix]++;
+const div=document.createElement('div');div.className='list-item';
+div.innerHTML=`<input type="${type}" data-save="${prefix}_${idx}" placeholder="${placeholder}"><button class="btn-remove" onclick="removeItem(this)">×</button>`;
+list.appendChild(div);
+}
+function removeItem(btn){btn.parentElement.remove();saveData()}
+function addMinor(){
+const list=document.getElementById('minorsList');
+const idx=counters.minor++;
+const div=document.createElement('div');div.className='minor-row';
+div.innerHTML=`<input type="text" data-save="minorName_${idx}" placeholder="Child's name"><input type="text" data-save="minorAge_${idx}" placeholder="Age" style="max-width:80px"><button class="btn-remove" onclick="removeItem(this)">×</button>`;
+list.appendChild(div);
+}
+function removeMinor(btn){btn.parentElement.remove();saveData()}
+function addMoveinFee(){
+const list=document.getElementById('moveinFees');
+const idx=counters.movein++;
+const div=document.createElement('div');div.className='movein-item';
+div.innerHTML=`<input type="text" data-save="moveinDesc_${idx}" placeholder="Fee description"><input type="number" data-save="moveinAmt_${idx}" placeholder="Amount" min="0" step="0.01"><button class="btn-remove" onclick="removeItem(this)">×</button>`;
+list.appendChild(div);
+}
+function addVehicle(){
+const list=document.getElementById('vehiclesList');
+const idx=counters.vehicle++;
+const div=document.createElement('div');div.className='list-item';
+div.innerHTML=`<input type="text" data-save="vehicleYear_${idx}" placeholder="Year" style="max-width:80px"><input type="text" data-save="vehicleMake_${idx}" placeholder="Make / Model" style="flex:1"><button class="btn-remove" onclick="removeItem(this)">×</button>`;
+list.appendChild(div);
+}
+
+// Auto-save on input
+document.addEventListener('input',()=>saveData());
+
+// Review
+function gv(key){return formData[key]||'—'}
+function collectDynamic(prefix){
+const items=[];
+for(const[k,v]of Object.entries(formData)){if(k.startsWith(prefix+'_')&&v.trim())items.push(v)}
+return items.length?items.join(', '):'—';
+}
+function buildReview(){
+saveData();
+const labels={new:'New Lease',renewal:'Renewal','fully-managed':'Fully Managed','lease-only':'Lease Only — Finder\'s Fee',owner:'Owner',agent:'Agent',yes:'Yes',no:'No'};
+const l=k=>labels[k]||k||'—';
+let html='';
+// Section 1
+html+=reviewSection('Lease Setup',1,[
+['Lease Type',l(gv('leaseType'))],['Category',l(gv('leaseCategory'))],
+['Who Signs',l(gv('whoSigns'))],['E-Signature',l(gv('esign'))]]);
+// Section 2
+html+=reviewSection('Property Information',2,[
+['Address',`${gv('propAddress')} ${gv('propUnit')}, ${gv('propCity')}, ${gv('propCounty')} Co., ${gv('propState')} ${gv('propZip')}`],
+['Owner(s)',collectDynamic('ownerName')],['Owner Email(s)',collectDynamic('ownerEmail')],
+['Owner Address',`${gv('ownerAddress')}, ${gv('ownerCity')}, ${gv('ownerState')} ${gv('ownerZip')}`],
+['Phone',gv('ownerPhone')],['Emergency',gv('ownerEmergency')]]);
+// Section 3
+let s3=[['Tenant(s)',collectDynamic('tenantName')],['Tenant Email(s)',collectDynamic('tenantEmail')]];
+const minors=[];for(const[k,v]of Object.entries(formData)){if(k.startsWith('minorName_')&&v.trim()){const idx=k.split('_')[1];minors.push(`${v} (age ${formData['minorAge_'+idx]||'?'})`)}}
+s3.push(['Minors',minors.length?minors.join(', '):'None']);
+s3.push(['Non-signing Adults',gv('adultOccupants')]);
+const guars=[];for(let i=0;i<3;i++){const n=formData['guarantorName_'+i];if(n&&n.trim())guars.push(n)}
+s3.push(['Guarantor(s)',guars.length?guars.join(', '):'None']);
+html+=reviewSection('Tenant Information',3,s3);
+// Section 4
+let s4=[['Lease Period',`${gv('leaseStart')} to ${gv('leaseEnd')}`],
+['Monthly Rent',money(gv('monthlyRent'))],['Security Deposit',money(gv('securityDeposit'))],
+['Late Fee',`${money(gv('lateFee'))} (${gv('gracePeriod')} day grace)`]];
+const vehicles=[];for(const[k,v]of Object.entries(formData)){if(k.startsWith('vehicleYear_')&&v.trim()){const idx=k.split('_')[1];vehicles.push(`${v} ${formData['vehicleMake_'+idx]||''}`)}}
+s4.push(['Vehicles',vehicles.length?vehicles.join(', '):'None']);
+s4.push(['Pets Allowed',l(gv('petsAllowed'))]);
+if(gv('petsAllowed')==='yes'){
+s4.push(['Pet Fees',`Monthly: ${money(gv('petMonthly'))}, Non-refundable: ${money(gv('petNonRefund'))}, Deposit: ${money(gv('petDeposit'))}, Max weight: ${gv('petMaxWeight')} lbs`]);
+}
+const fees=[];for(const[k,v]of Object.entries(formData)){if(k.startsWith('moveinDesc_')&&v.trim()){const idx=k.split('_')[1];fees.push(`${v}: ${money(formData['moveinAmt_'+idx])}`)}}
+s4.push(['Move-in Fees',fees.length?fees.join(', '):'None']);
+if(gv('specialTerms')!=='—')s4.push(['Special Terms',gv('specialTerms')]);
+html+=reviewSection('Lease Terms',4,s4);
+document.getElementById('reviewContent').innerHTML=html;
+}
+function money(v){return v&&v!=='—'?'$'+parseFloat(v).toLocaleString('en-US',{minimumFractionDigits:2}):'—'}
+function reviewSection(title,step,rows){
+let html=`<div class="review-section"><div class="review-section-header"><h3>${title}</h3><button class="btn-edit" onclick="showStep(${step})">Edit</button></div>`;
+rows.forEach(([l,v])=>{html+=`<div class="review-row"><span class="review-label">${l}</span><span class="review-value">${v}</span></div>`});
+return html+'</div>';
+}
+
+function submitForm(){
+saveData();
+document.getElementById('step-5').style.display='none';
+document.querySelector('.progress-bar').style.display='none';
+document.getElementById('successScreen').style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
